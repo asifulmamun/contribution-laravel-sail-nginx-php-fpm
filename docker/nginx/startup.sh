@@ -8,8 +8,11 @@ if [ ! -f /etc/nginx/ssl/default.crt ]; then
 fi
 
 
-# cron job to restart nginx every 6 hour
-(crontab -l ; echo "0 0 */4 * * nginx -s reload") | crontab -
+# cron job to reload nginx every 6 hours (picks up renewed certificates).
+# Only add the line once, so container restarts do not stack duplicate jobs.
+if ! crontab -l 2>/dev/null | grep -q "nginx -s reload"; then
+    (crontab -l 2>/dev/null ; echo "0 */6 * * * nginx -s reload") | crontab -
+fi
 
 # Start crond in background
 crond -l 2 -b

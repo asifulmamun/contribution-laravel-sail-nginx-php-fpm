@@ -97,7 +97,7 @@ RUN pecl install memcached && docker-php-ext-enable memcached
 #####################################
 
 # Install composer and add its bin to the PATH.
-RUN curl -s http://getcomposer.org/installer | php && \
+RUN curl -sS https://getcomposer.org/installer | php && \
     echo "export PATH=${PATH}:/var/www/vendor/bin" >> ~/.bashrc && \
     mv composer.phar /usr/local/bin/composer
 # Source the bash
